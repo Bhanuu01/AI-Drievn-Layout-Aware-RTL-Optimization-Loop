@@ -223,12 +223,3 @@ The netlist Yosys generates uses generic cells; for real PDK cells you'd
 need Yosys synthesis with your PDK's tech library (not covered here).
 
 ---
-
-## References
-
-- [OpenSTA (parallaxsw)](https://github.com/parallaxsw/OpenSTA)
-- [OpenSTA (OpenROAD mirror)](https://github.com/The-OpenROAD-Project/OpenSTA)
-- [Yosys](https://github.com/YosysHQ/yosys)
-- [Verilator](https://github.com/verilator/verilator)
-- [NanGate45 Liberty (OpenROAD-flow-scripts)](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts)
-# AI-Drievn-Layout-Aware-RTL-Optimization-Loop

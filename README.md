@@ -1,6 +1,9 @@
 # RTL Auto-Fix Pipeline × Cognix (ACI)
 
-Automated RTL verification and self-healing loop:  
+Brief Description
+RTL Auto-Fix Pipeline × Cognix (ACI) is an automated RTL verification and self-optimizing system that uses a three-stage verification pipeline (Verilator simulation → Yosys pre-synthesis → OpenSTA timing analysis). When any stage fails, it automatically generates AI-powered fix prompts for Cognix AI, applies the fixes automatically without human interactions, and re-runs the program pipeline until all checks pass and the RTL code is either fixed or improved w.r.t. constraints.
+
+Automated RTL verification and self-optimizing loop:  
 **Verilator simulation → Yosys pre-synthesis → OpenSTA timing → Cognix AI fix → repeat**
 
 ---
@@ -60,7 +63,7 @@ python3 auto_fix_cognix.py
 | Python 3.10+ | bundled on most systems |
 | Verilator | `brew install verilator` / `apt install verilator` |
 
-### Optional (but recommended)
+### onal (but recommended)
 
 | Tool | Purpose | Install |
 |------|---------|---------|
@@ -69,7 +72,7 @@ python3 auto_fix_cognix.py
 
 ### Installing OpenSTA
 
-**Option A — automated build script (Linux/macOS):**
+**on A — automated build script (Linux/macOS):**
 ```bash
 bash install_opensta.sh
 ```

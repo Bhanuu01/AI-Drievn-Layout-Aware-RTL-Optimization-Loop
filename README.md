@@ -1,14 +1,27 @@
-# RTL Auto-Fix Pipeline × Cognix (ACI)
+# AI-Driven Layout-Aware RTL Optimization Loop
 
-Brief Description
-RTL Auto-Fix Pipeline × Cognix (ACI) is an automated RTL verification and self-optimizing system that uses a three-stage verification pipeline (Verilator simulation → Yosys pre-synthesis → OpenSTA timing analysis). When any stage fails, it automatically generates AI-powered fix prompts for Cognix AI, applies the fixes automatically without human interactions, and re-runs the program pipeline until all checks pass and the RTL code is either fixed or improved w.r.t. constraints.
+This repository contains a hackathon project built around a simple idea: shorten the manual loop between RTL verification failures and the next candidate fix.
 
-Automated RTL verification and self-optimizing loop:  
-**Verilator simulation → Yosys pre-synthesis → OpenSTA timing → Cognix AI fix → repeat**
+The workflow runs three checks in sequence:
 
----
+1. Verilator simulation
+2. Yosys pre-synthesis checks
+3. OpenSTA timing analysis
 
-## Pipeline Overview
+When one of those stages fails, the pipeline gathers the relevant context, prepares a targeted prompt for Cognichip's platform, applies the suggested patch, and reruns the checks. The goal was not to replace hardware design work entirely. It was to make the verify, diagnose, patch, and rerun loop faster and easier to inspect.
+
+## What this project does
+
+- runs simulation, synthesis, and timing checks in one loop
+- saves logs and intermediate artifacts for each run
+- generates stage-specific fix prompts based on the failing step
+- reruns the flow after each patch so the next result is visible immediately
+
+## Why this was worth building
+
+What interested me here was not the generic claim that an LLM can help with chip design. The more practical question was whether it could reduce turnaround time after a concrete failure in a real EDA-style workflow. That made the project a tooling experiment first and an AI experiment second.
+
+## Pipeline overview
 
 ```
 test/*.sv
@@ -36,9 +49,15 @@ test/*.sv
     run_logs/<timestamp>/  ← full archive
 ```
 
----
+## Repository layout
 
-## Quick Start
+- `auto_fix_cognix.py`: main orchestration script
+- `test/`: RTL and testbench inputs
+- `run_logs/`: archived outputs from each run
+- `install_opensta.sh`: helper for OpenSTA setup
+- `DEPS.yml`: environment notes
+
+## Quick start
 
 ```bash
 # 1. Put your RTL + TB in test/
@@ -52,8 +71,6 @@ python3 auto_fix_cognix.py
 #    The script watches for the file save and re-runs automatically.
 ```
 
----
-
 ## Installation
 
 ### Required
@@ -63,7 +80,7 @@ python3 auto_fix_cognix.py
 | Python 3.10+ | bundled on most systems |
 | Verilator | `brew install verilator` / `apt install verilator` |
 
-### onal (but recommended)
+### Optional but recommended
 
 | Tool | Purpose | Install |
 |------|---------|---------|
@@ -72,7 +89,7 @@ python3 auto_fix_cognix.py
 
 ### Installing OpenSTA
 
-**on A — automated build script (Linux/macOS):**
+**Option A: automated build script (Linux/macOS)**
 ```bash
 bash install_opensta.sh
 ```
@@ -108,8 +125,6 @@ export LIBERTY_PATH=/path/to/your_library.lib
 # OR
 python3 auto_fix_cognix.py --liberty /path/to/your_library.lib
 ```
-
----
 
 ## Usage
 
